@@ -1,2 +1,3 @@
-aefe5120d74f235453d143ccf1e9c9c40fd8fadc7f9c03d6642f7d5fa08d4123  ../publish0903/tianya-v16/index.html
-c6fd8dbe10aa3b3ea4143f982b851d74b7a5f877efffbe55689caeb6e72555d0  ../publish0903/tianya-v16/TIANYA-V1.6-refinement-source.zip
+e69e2b14f9051a09aa8874976ae248071731a9c2cab1d413a09e72e5605b4c03  index.html
+718dd4d2d00be5cc1dd03271d937afc25f89f4a23cbca034331d7a4985978ba1  TIANYA-V1.6-refinement-source.zip
+87ecfeeee5e2865b1a840435f5dafd206983dc744da38819523c9c856f45a306  refinement/full-journey.mp4
