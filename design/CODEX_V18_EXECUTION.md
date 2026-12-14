@@ -13,7 +13,7 @@ Use this brief to begin implementation, not to produce another planning-only rep
 - design/UIUX_SPEC.md
 - tianya-v17/V17.md
 
-Explicitly invoke the tianya-art-direction skill. If available in the environment, use the Better Design skill for general UI craft, but TIANYA's own design files always override generic style suggestions.
+Explicitly invoke the tianya-art-direction skill. For general UI craft, optionally install the open-source Better Design skill with `npx skills add Moddingflow/better-design --skill better-design` and select Codex. Use it for layout critique and implementation quality only; TIANYA's own design files always override generic style suggestions. Do not spend the session installing multiple overlapping skills.
 
 ## 0. Protect the baseline
 
