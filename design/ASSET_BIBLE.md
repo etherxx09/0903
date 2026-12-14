@@ -1,12 +1,12 @@
 # TIANYA — Asset Bible
 
-Status: V1.8 production draft. Do not replace approved artwork. Inspect original sources and confirm dimensions, transparency and licensing before editing or generating any asset.
+Status: V1.8 production reference. This document records the role and handling rules for existing artwork and future assets. It does not approve new artwork or permit replacement of existing masters.
 
-## 1. Existing V1.7 asset inventory
+## 1. Existing source asset inventory
 
-The public V1.7 artwork directory is tianya-v17/art/. It currently contains 24 WebP files:
+The public V1.7 artwork directory is tianya-v17/art/. The current directory listing contains 24 WebP files. This inventory must be reconciled against the original ZIP, ASSET_MANIFEST.csv, SCENE_GRAPH.csv and editable source files before batch processing.
 
-### Environment and scene artwork
+### Environment / scene
 - room.webp
 - table.webp
 - menu.webp
@@ -17,7 +17,7 @@ The public V1.7 artwork directory is tianya-v17/art/. It currently contains 24 W
 - scene16.webp
 - approach.webp
 
-### Food and drink objects / states
+### Food / drink
 - kopi.webp
 - teh.webp
 - toast0.webp, toast1.webp, toast2.webp, toast3.webp
@@ -25,131 +25,122 @@ The public V1.7 artwork directory is tianya-v17/art/. It currently contains 24 W
 - condensed.webp
 - evaporated.webp
 
-### Service / action objects
+### Service / supporting
 - arm.webp
 - pot.webp
 - thumb.webp
 
-This is an inventory, not a declaration that every file is approved for every scene. Confirm the source, intended state, crop, alpha channel and role before reusing or modifying an asset.
+Do not assume every file is an approved master for every scene. Verify source, version, intended state, crop, transparency and scene role.
 
+## 2. Approved environment characteristics
 
-## 1A. Inventory reconciliation note
+The room source is a narrow, deep Singapore Kopitiam with:
+- multiple oval tables;
+- yellow tablecloths with dotted pattern;
+- wooden chairs;
+- warm pale-yellow walls;
+- teal / blue-green windows;
+- pink striped columns and beams;
+- rear counter and display;
+- ceiling fans;
+- warm floor and original perspective / depth;
+- background people and daily activity as drawn in the approved source.
 
-The V17.md baseline describes 19 WebP images, while the public tianya-v17/art/ directory currently lists 24 WebP files. Treat the directory listing above as an observed public inventory only. Before changing, deleting, renaming or batch-processing assets, reconcile the ZIP source and the original ASSET_MANIFEST.csv / SCENE_GRAPH.csv. Record which files are source masters, derived states, scene plates, thumbnails or later additions. Do not resolve the count discrepancy by guessing.
+The environment must not be replaced by a new AI-generated café or embellished with invented furniture, people, plants, signage or architecture.
 
-## 2. Asset categories
+## 3. Main tabletop architecture
+
+The main tabletop is a 16:9, approximately 35-degree oblique scene.
+
+Approved five-object architecture:
+1. Kopi — near-left.
+2. Teh — near-right.
+3. Condensed milk — auxiliary.
+4. Evaporated milk — auxiliary.
+5. Toast + soft-boiled egg — one plate group farther across the table.
+
+Persistent order belongs lower-right. Kit / loose paper belongs lower-left, casually placed and integrated into the tabletop.
+
+Preserve original cup, plate and food identities, scale, perspective and approved hotspot geometry. Do not convert objects into product-card cutouts.
+
+## 4. Asset families
 
 Keep these families distinct:
+1. Environment plates: room, counter, windows, floor, walls and depth.
+2. Table surface: tabletop, dotted cloth, table edge and perspective.
+3. Food and drink: cups, plates, toast, egg, milk objects and approved states.
+4. Paper artefacts: menu, order receipt, Kit, notes and archive papers.
+5. Service animation: approved hand / arm, plate, tray, pot, food and action-specific layers.
+6. Material details: only source-supported paper edge, fold, contact shadow, crumbs, cup rings and similar details.
+7. Interaction graphics: focus, hit area, selected state and accessible feedback.
 
-1. Environment plates: room, counter, windows, floor, walls and other large spatial elements.
-2. Table surfaces: tabletop, cloth, perspective and edge.
-3. Food and drink: cups, plates, toast, eggs, milk containers and their narrative states.
-4. Paper artefacts: menu, order receipt, Kit, notes, archive slips and reading papers.
-5. Service animation: arm, hand, plate, tray, pot, food and action-specific layers.
-6. Material overlays: paper grain, fold, edge, contact shadow, crumbs, cup rings and other approved details.
-7. Interaction-only graphics: hotspot, focus ring, pointer hint and accessible state indicators.
-
-## 3. Source and approval rules
+## 5. Source and approval rules
 
 - Original TIANYA artwork is the visual master.
-- Preserve source files and their version history; never destructively overwrite the only master.
-- New assets must be traceable to a source brief, reference or approved design decision.
-- Do not invent restaurant props just to fill empty space. Add a candidate to the asset register and verify it against project research before drawing.
-- Do not use unrelated stock images or copy third-party reference images into the site.
-- AI-generated additions must match the existing color-pencil / hand-drawn visual language and must be reviewed by the creator before integration.
-- Do not use generated text inside images for menus, receipts, labels or interface copy. Render real text in HTML/SVG.
+- Preserve editable source files and version history.
+- Never destructively overwrite the only master.
+- New assets must be traceable to a source brief, original drawing, approved storyboard or creator decision.
+- Do not invent restaurant props to fill empty space.
+- Do not use unrelated stock imagery or copy third-party reference images into the website.
+- AI-generated additions are experiments until creator-approved.
+- Never rasterize interface text into generated art; use actual editable text.
 
-## 4. New asset production format
+## 6. Typography assets
 
-Prefer one logical object per file when it needs independent position, scale, rotation, state or animation.
+The TIANYA Typography Lab / Round 04 system is part of the visual asset library:
+- B: narrow commercial display lettering.
+- C: product / packaging print lettering.
+- A: reading text.
+- D: everyday handwriting.
 
-Recommended delivery:
-- Editable master: original Procreate / PSD / ORA / SVG source where available.
-- Web asset: transparent WebP or PNG for raster cutouts; SVG for clean vector elements and linework.
-- Scene plate: high-resolution raster where the artwork is intentionally a single environmental layer.
-- Animation: independent layers or frame sequence with stable dimensions and a clear frame/action index.
+B and C form the main identity. A supports sustained reading. D is used sparingly for actual handwritten traces.
 
-Do not generate one flattened image containing the full interface, labels and buttons.
+Use approved glyphs, SVGs, fonts, placement rules and print-test results from the typography work. Do not substitute generic web fonts or fake AI lettering. Verify the latest frozen / approved files before implementation; do not assume unfinished R04 rounds are approved.
 
-## 5. Consistency requirements for new illustrations
+## 7. New asset brief requirements
 
-For every new asset:
-- match the existing camera angle and object scale;
-- match the original pencil / colored-pencil mark quality;
-- match line weight, edge softness, paper grain and color density;
-- keep light direction consistent with the source scene;
-- use a transparent background for independent cutouts;
-- include enough canvas around the object for natural rotation and shadow;
-- avoid hard vector edges or photorealistic highlights unless the source art already uses them;
-- keep the object silhouette clear at desktop and mobile display sizes.
+Every new asset must specify:
+- asset ID and purpose;
+- source master(s);
+- scene and state;
+- target camera / perspective;
+- object scale and anchor / contact point;
+- background transparency requirement;
+- exact details that must remain unchanged;
+- allowed changes;
+- prohibited additions;
+- output dimensions and format;
+- provenance and creator-review status.
 
-For a family of objects, generate or draw a test sheet first. Review all objects together before producing the full family.
+## 8. Style consistency
 
-## 6. Layer separation and anchors
+Every new asset must match the actual source master in:
+- object identity and silhouette;
+- camera and perspective;
+- proportions and scale;
+- source drawing marks and contour behavior;
+- colour relationships and density;
+- edge softness and detail level;
+- contact point, shadow and occlusion;
+- continuity with adjacent original artwork.
 
-A movable object should not have its entire scene baked into its bitmap.
+Reject photorealism, glossy 3D, flat vector replacement, generic stock art, fake vintage decoration, global sepia / grain filters, hard white sticker borders and unsupported props.
 
-Separate when needed:
-- artwork body;
-- contact shadow;
-- highlight / steam / liquid / crumb overlay;
-- interactive focus or selection marker;
-- state-specific replacement artwork.
+## 9. Pilot before batch
 
-Record a stable anchor for each object:
-- tabletop contact point;
-- plate support point;
-- cup base;
-- paper edge / fold origin;
-- hand-to-object contact point.
+1. Prove the missing asset cannot be supplied by an existing source.
+2. Select one representative asset.
+3. Attach the closest actual TIANYA master as the image reference.
+4. Produce one pilot only.
+5. Compare it beside the source at 100%, in-scene size and thumbnail size.
+6. Mark PASS / REVISE / BLOCKED.
+7. Wait for creator approval.
+8. Only then produce the rest of the family and review it as a contact sheet.
 
-Use the anchor to position and animate the object consistently. Do not compensate for an incorrect anchor with arbitrary per-instance offsets.
+If source-reference fidelity cannot be guaranteed, do not generate. Use approved existing artwork and editable layout.
 
-## 7. Suggested asset candidates for creator review
+## 10. Export and QA
 
-These are candidates, not approved new props:
+Keep high-resolution masters separate from optimized web assets. Record dimensions, alpha, visible bounds, anchor, state, source, revision, intended scene and approval.
 
-- Receipt: resting, partly tucked, selected, unfolded/detail states.
-- Kit / corner paper: resting, partly visible, lifted, open, returned states.
-- Menu: folded/resting, opened, selected-item state.
-- Table detail overlays: paper grain, contact shadow, approved tablecloth texture, cup ring and food crumbs.
-- Serving: plate approach, hand support, contact with table, release and retreat states.
-- Food: the already approved states for each item; only create missing states after checking the storyboard and source artwork.
-
-Before adding any candidate, verify that the object is present in the project's research or original drawings.
-
-## 8. Asset manifest fields
-
-Each asset record should include:
-- asset_id;
-- filename;
-- source / original file;
-- version and approval status;
-- scene and component usage;
-- pixel dimensions;
-- alpha/transparency status;
-- crop and visible bounds;
-- anchor point;
-- state or frame index;
-- license / provenance;
-- notes on unresolved visual issues.
-
-## 9. Performance and export
-
-- Preserve high-resolution masters separately from optimized web files.
-- Avoid loading every state of every object at initial page load.
-- Reserve dimensions to avoid layout shift.
-- Lazy-load noncritical archive imagery.
-- Use the smallest format that preserves the original texture and alpha.
-- Verify color and alpha in the actual browser; do not trust a white-background preview.
-- Test image quality on a normal-density and high-density display.
-
-## 10. Quality gate
-
-An asset is ready only when:
-1. Its source and intended role are known.
-2. Its visual style matches the approved master.
-3. Its silhouette, crop and transparency are correct.
-4. Its anchor and layering are documented.
-5. It works in the intended scene and state.
-6. It has been checked at desktop and mobile sizes.
+Verify alpha, colour, crop and image quality in the actual browser at desktop and mobile sizes.
