@@ -1,185 +1,137 @@
-# TIANYA V1.8 — Codex First Production Pass
+# TIANYA V1.8 — Codex High-Fidelity Production Brief
 
-Use this brief to begin implementation, not to produce another planning-only report.
+This is an implementation brief, not a request to invent a new café or produce another mood board.
 
-## Read first
+## 1. The task has been clarified
 
-- Root AGENTS.md
-- .agents/skills/tianya-art-direction/SKILL.md
-- design/DESIGN.md
-- design/REFERENCES.md
-- design/ASSET_BIBLE.md
-- design/STYLE_LOCK.md
-- design/UIUX_SPEC.md
-- tianya-v17/V17.md
+The previous generated café concept is rejected and must not be used as a visual reference, asset or design direction.
 
-Explicitly invoke the tianya-art-direction skill. For general UI craft, optionally install the open-source Better Design skill with `npx skills add Moddingflow/better-design --skill better-design` and select Codex. Use it for layout critique and implementation quality only; TIANYA's own design files always override generic style suggestions. Do not spend the session installing multiple overlapping skills.
+The required result is a high-fidelity TIANYA website composition built from the existing source artwork, approved typography, existing scene structure and working V1.7 interaction model.
 
-## 0. Protect the baseline
+**Do not generate a replacement website image. Do not redesign the Kopitiam. Do not use a generic vintage café template.**
 
-1. Work on branch feat/tianya-v18-visual-research.
-2. Inspect the repository and the current V1.7 source ZIP.
-3. Extract the ZIP into a temporary working directory; do not overwrite the archive or original artwork.
-4. Confirm the source package matches the V17.md baseline and record its file list. Reconcile the documented 19-WebP count with the 24 files currently visible in tianya-v17/art/ against the ZIP's ASSET_MANIFEST.csv and SCENE_GRAPH.csv; do not guess which assets are masters or derivatives.
-5. Preserve all approved narrative, interactions, order state, 15 supported order combinations and browser storage keys tianya3 / tianya.paper.16.
-6. Do not delete, reset or migrate user data.
-7. Do not replace any approved artwork.
+## 2. Mandatory reading
 
-If the ZIP cannot be extracted, stop only the code implementation and report the exact blocker. Continue with reference and visual asset analysis that is possible from the repository's existing files.
+Read:
+- \`AGENTS.md\`
+- \`.agents/skills/tianya-art-direction/SKILL.md\`
+- \`design/DESIGN.md\`
+- \`design/REFERENCES.md\`
+- \`design/ASSET_BIBLE.md\`
+- \`design/STYLE_LOCK.md\`
+- \`design/UIUX_SPEC.md\`
+- \`tianya-v17/V17.md\`
 
-## 1. Inspect before redesign
+Use the tianya-art-direction skill. Generic UI skills may help with code quality, but must not override TIANYA's approved art direction.
 
-Run the existing project as documented in V17.md:
-- Node 24;
-- npm ci;
-- npm run dev;
-- npm run build;
-- npm test;
-- npm run test:editor;
-- node visual.mjs;
-- node journey-check.mjs;
-- node device17.mjs where a live URL is available.
+## 3. Source lock — inspect actual files first
 
-Do not invent test results. Record actual commands and outcomes.
+Use the existing V1.7 source and original assets:
+- \`room.webp\`
+- \`table.webp\`
+- \`menu.webp\`
+- \`kopi.webp\`
+- \`teh.webp\`
+- \`toast0.webp\`
+- \`egg0.webp\`
+- existing milk assets
+- \`arm.webp\`
+- existing approach / service / scene assets
 
-Capture the current browser baseline at:
-- 1440 × 900;
-- 844 × 390;
-- 390 × 844.
+Inspect the original ZIP, editable sources, asset manifest, scene graph and typography package. Reconcile file counts and roles before modifying assets.
 
-Inspect at least:
-- main table resting state;
-- selected food / menu state;
-- Kit resting and open states;
-- receipt resting and updated states;
-- serving state;
-- mobile object index / scene state.
+The original environment must remain recognizable: multiple oval tables, yellow dotted cloth, wood chairs, warm yellow walls, teal windows, pink striped columns, rear counter/display, ceiling fans and the original narrow spatial depth.
 
-## 2. First production target: one complete tabletop scene
+The original art is authoritative. Do not regenerate or replace it with AI.
 
-Do not redesign all eight acts yet.
+## 4. Exact tabletop composition
 
-Create a high-fidelity, working vertical slice of the main tabletop with these relationships:
+Build the high-fidelity scene around the existing 16:9, approximately 35-degree oblique tabletop.
 
-### Main table
-- The illustrated restaurant/table remains the main visual world.
-- Use the actual source artwork and maintain its camera angle.
-- Food and drink objects should feel placed on the table, not like unrelated product cards floating above it.
-- Establish foreground, middle ground and background through scale, overlap, occlusion and contact.
-- Labels should be contextual and restrained; do not put a small rectangular label under every object by default.
+Keep the approved five-object architecture:
+- Kopi near-left;
+- Teh near-right;
+- toast + soft-boiled egg as one plate group farther across the table;
+- condensed milk and evaporated milk as auxiliary objects.
 
-### Kit / corner paper
-- Keep it as a physical paper object.
-- It should rest lower in the scene and feel casually placed, with part of its edge or sheet naturally visible.
-- It must not become a toolbar or a detached navigation strip.
-- Opening it should visibly originate from its resting position; closing it returns to the same position.
-- Keep its visual connection to the tabletop on mobile.
+Persistent order stays lower-right.
 
-### Order receipt
-- Keep it inside the visual composition of the tabletop.
-- It should be a paper artefact with believable scale, edge, slight angle and relation to the table.
-- It updates from the existing order state.
-- It may expand into a readable detail view, but the expansion must originate from the receipt and preserve the scene context.
-- Do not use a centered generic modal as the default.
-- Do not pin it to an unrelated viewport corner if that breaks its relationship with the table.
+Kit / paper material stays lower-left, casually placed and naturally integrated with the tabletop. It is not a toolbar, souvenir book cover, giant product card or floating navigation.
 
-### Mobile
-- Recompose the same illustrated world for portrait and landscape.
-- Do not shrink the scene into a tiny banner and move all meaningful objects into a dark card stack below.
-- Keep the table, food, Kit and receipt perceptibly related.
-- Use a deliberate object index only as a supplementary access method, not as a replacement for the scene.
+The receipt is a paper artefact integrated into the same tabletop composition. It is not a centered generic modal, checklist clipboard, floating dashboard or independent panel detached from the table.
 
-## 3. Style consistency gate — mandatory
+Keep menu, receipt, persistent order, Kit and co-reading functions distinct.
 
-Before integrating any new image, compare it to the source masters:
-- room.webp;
-- table.webp;
-- menu.webp;
-- kopi.webp;
-- teh.webp;
-- toast0.webp;
-- egg0.webp;
-- arm.webp.
+## 5. Typography lock
 
-The new image must match:
-- colored-pencil / wax-pencil marks;
-- translucent pigment and visible hatching/stippling;
-- imperfect warm contours;
-- original warm cream/yellow, coral, muted teal/blue and ochre/brown color relationships;
-- diffuse light and painterly low-contrast shadows;
-- camera angle, perspective, object scale and contact point;
-- original level of detail and edge softness.
+The approved direction is **20th Century Commercial Print Culture — A Contemporary Nanyang Interpretation**.
 
-Reject photorealism, glossy 3D, flat vector illustration, generic stock assets, hard white sticker borders, neon colors, uniform black outlines, fake lettering and unsupported props.
+Use the actual TIANYA Typography Lab / Round 04 assets and rules:
+- B: narrow commercial display;
+- C: product / packaging print;
+- A: reading text;
+- D: everyday handwriting.
 
-Do not generate a batch yet. If an image-generation/editing tool is available, produce at most one pilot asset for the first missing object. Use the actual source master images as references, not just a text description. Keep the background transparent when the object must move independently. No generated text, logo or labels. Show the pilot next to its master at 100%, in-scene size and thumbnail size. Mark PASS / REVISE / BLOCKED and wait for creator approval before producing the family.
+B and C are primary. A supports reading. D is used sparingly for authentic handwritten marks.
 
-If no suitable image tool or actual image reference input is available, do not pretend that a text-only prompt guarantees consistency. Create a precise asset brief and implement with approved existing artwork until the creator can review a pilot.
+Do not substitute generic handwritten fonts, typewriter fonts, vintage serif templates, modern geometric display fonts or AI-generated lettering.
 
-## 4. Reference learning — no URL-only claims
+## 6. What to build — one complete high-fidelity screen
 
-For the first pass, prioritize:
-- Pen Nenemu: illustrated café as a navigable environment.
-- Sebastiano / Polyarix: restaurant narrative divided into designed scenes.
-- Paper Plane Café: receipt integrated into an illustrated world.
-- Vanta, on paper: paper as both material and transition.
-- Oxi Tea Room: illustrated menu and mobile readability.
-- The Boat: layered hand-drawn assets, scene choreography and animation.
+First inspect the current code, current browser state and all source assets. Then build one complete main-table state with:
+- correct environment / scene context;
+- correct table camera and dotted cloth;
+- five-object composition and approved object positions;
+- Kit at lower-left;
+- receipt / persistent order integrated at lower-right;
+- actual TIANYA typography;
+- carefully designed paper edges, print rules, spacing and hierarchy;
+- object-specific focus / selected states;
+- readable content and restrained utility controls.
 
-For each reference actually used:
-1. Inspect the exact page and relevant state.
-2. Capture the page at the viewport needed for comparison.
-3. Record 3–5 observations.
-4. State what principle is transferable.
-5. State what must not be copied.
-6. Map it to a TIANYA component and a specific implementation change.
-7. Compare the final TIANYA result with the capture.
+This must be an editable implementation using the actual source images as separate assets / layers and real HTML / CSS / SVG text and controls. Do not flatten the whole page into one image.
 
-If access is blocked, mark the reference unverified and do not claim to have studied it.
+## 7. No invented visual content
 
-## 5. UI component and asset architecture
+Do not add:
+- a new chef or waiter;
+- extra customers or characters;
+- new architecture, furniture or tableware;
+- fake menu items, prices or bilingual labels;
+- decorative flowers, ribbons, wax seals, stamps or generic vintage badges;
+- a top navigation bar, tutorial bubbles or floating CTA pills unless already approved;
+- unrelated stock images or AI café backgrounds.
 
-Inspect the existing implementation before adding components.
+If the scene needs more detail, inspect the original project research and asset sources. Record missing assets as candidates; do not invent them.
 
-Keep the current state/data architecture. Refactor only when needed for:
-- scene coordinate space and layer order;
-- independent objects with stable anchors;
-- paper-object rest/open/expanded states;
-- receipt content derived from existing order state;
-- responsive composition;
-- motion that has a clear narrative cause.
+## 8. Image generation policy
 
-Prefer a small number of reusable, scene-specific components over a new UI framework.
+Do not use image generation to create a full website screenshot or replace original artwork.
 
-New image assets must have a provenance record, source master, scene/state, anchor, dimensions, transparency, approval status and intended use.
+Only consider image generation for a specific missing, approved asset. Attach the actual TIANYA source master as a reference. Make one pilot only. Compare it at 100%, in-scene size and thumbnail size. Wait for creator approval before batch production.
 
-## 6. Visual review and acceptance
+If source-reference fidelity cannot be guaranteed, use existing artwork and editable composition instead.
 
-Capture after screenshots at 1440 × 900, 844 × 390 and 390 × 844.
+## 9. Implementation and testing
 
-Review:
-- overall hierarchy;
-- table perspective;
-- Kit placement and paper material;
-- receipt integration;
-- food/cup scale and contact;
-- overlap and occlusion;
-- image alpha / halos;
-- texture and mark consistency;
-- type size and contrast;
-- touch targets and mobile reachability.
+- Preserve all eight acts, existing narrative, current state model and order logic.
+- Preserve all 15 supported order combinations.
+- Preserve menu, order, receipt mapping, Teh interaction, five-layer theatre, consumption / clearing and co-reading.
+- Preserve browser storage keys and user data.
+- Run existing build and regression tests.
+- Capture before / after at 1440 × 900, 1024 × 768, 844 × 390 and 390 × 844.
+- Inspect the actual browser render for composition, object contact, clipping, typography, hierarchy and responsive continuity.
 
-A successful build is not visual acceptance. A pretty isolated mockup is not an implemented experience.
+## 10. Deliverables
 
-## 7. Deliverables
+Provide:
+1. A working high-fidelity main-table implementation.
+2. Desktop and mobile browser screenshots.
+3. A before / after comparison.
+4. A list of changed source files and components.
+5. A source-to-asset map showing which original files were used.
+6. A typography compliance check against Round 04.
+7. Existing build / test results.
+8. Any truly missing source asset, clearly identified.
 
-Do the work and provide:
-1. Working local preview or deployed preview URL.
-2. Before/after screenshots at the three viewports.
-3. A list of source files and components changed.
-4. A short reference-to-change map.
-5. A style consistency review for each new or modified asset.
-6. Build/test results with exact commands.
-7. A short list of blocked items and the source material needed.
-
-Do not finish by giving another long plan. Finish with a working tabletop vertical slice or a precise blocker that explains why it cannot be built yet.
+Do not finish with another concept image or another planning report. Deliver the real screen, or report the exact blocker.
