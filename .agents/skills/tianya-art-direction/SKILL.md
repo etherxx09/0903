@@ -1,127 +1,101 @@
 ---
 name: tianya-art-direction
-description: Art-direct, generate, redraw, integrate and quality-check illustrations and UI assets for the TIANYA Kopitiam interactive website. Use whenever changing the visual design, creating or editing an image, adding an illustrated object, refining food or paper assets, animating artwork, or implementing a scene whose visual consistency must match the approved V1.7 source art.
+description: Mandatory art direction skill for TIANYA. Use whenever creating, editing, integrating or reviewing website visuals, illustrations, food objects, paper artefacts, typography, scenes or animation. Prevents generic café redesign and enforces the approved original artwork, tabletop composition and Nanyang commercial-print identity.
 ---
 
-# TIANYA Art Direction & Visual Production
+# TIANYA Art Direction
 
-This skill exists to prevent visual drift. The project is not a generic café website. It is an illustrated Singapore Kopitiam with an established visual identity and approved narrative.
+The project is a contemporary digital interpretation of 20th-century Nanyang Chinese commercial print culture, experienced through one existing illustrated Singapore Kopitiam. It is not a generic retro café website.
 
 ## Mandatory reading
 
-Before any visual or asset task, read:
-1. \`AGENTS.md\`
-2. \`design/DESIGN.md\`
-3. \`design/REFERENCES.md\`
-4. \`design/ASSET_BIBLE.md\`
-5. \`design/STYLE_LOCK.md\`
-6. \`design/UIUX_SPEC.md\`
-7. \`tianya-v17/V17.md\`
+Read in full:
+- AGENTS.md
+- design/DESIGN.md
+- design/REFERENCES.md
+- design/ASSET_BIBLE.md
+- design/STYLE_LOCK.md
+- design/UIUX_SPEC.md
+- design/CODEX_V18_EXECUTION.md
+- tianya-v17/V17.md
 
-If any file is missing or conflicts with the actual source code, report the conflict. Do not silently choose a new direction.
+## Source artwork is authoritative
 
-## Source artwork is the master
+Inspect the actual files in tianya-v17/art/:
+- room.webp — complete narrow, deep Kopitiam environment;
+- table.webp — original tabletop perspective, dotted cloth, edge and paper relationship;
+- menu.webp — original paper / menu object and hands;
+- kopi.webp and teh.webp — approved cup identities;
+- toast0.webp and egg0.webp — approved food and plate artwork;
+- arm.webp — approved hand / arm drawing;
+- approach.webp and scene8–scene11 / scene16 — supporting narrative and scene references.
 
-Use the actual files in \`tianya-v17/art/\` as visual references:
-- \`room.webp\`: environment, palette, lighting, spatial density.
-- \`table.webp\`: table perspective, cloth pattern, object placement and table edge.
-- \`menu.webp\`: paper material, folds and printed-object treatment.
-- \`kopi.webp\`, \`teh.webp\`: cup silhouette, surface marks and edge treatment.
-- \`toast0.webp\`, \`egg0.webp\`: food, plate and texture.
-- \`arm.webp\`: hand/arm identity, proportions and marks.
-- \`approach.webp\`, \`scene8.webp\`–\`scene11.webp\`, \`scene16.webp\`: scene continuity and context.
+Also inspect V1.7 browser screenshots, the original ZIP, editable sources, asset manifest and scene graph. Do not rely only on a text description or a generated reference image.
 
-Do not use only website screenshots when original artwork exists. Do not use external reference imagery as a substitute for source artwork.
+Never replace the original room, tabletop, cup, food, hands, character, typography or approved scene with a newly generated version.
 
-## Before making an image
+## Spatial lock
 
-Create an asset brief with:
-- asset ID and purpose;
-- scene and state;
-- primary source master(s);
-- target camera/perspective;
-- object scale and anchor/contact point;
-- required transparent or opaque background;
-- exact details that must remain unchanged;
-- details that may change;
-- prohibited additions;
-- output size and format;
-- review criteria.
+The room must retain the multiple oval tables, yellow dotted cloths, wooden chairs, warm yellow walls, teal windows, pink striped columns / beams, rear counter / display, ceiling fans and original depth.
 
-If the user has not approved a new object or the project sources do not support it, do not invent it. Mark it as a candidate and ask for creator review.
+The main tabletop is 16:9 and approximately 35-degree oblique:
+- Kopi near-left;
+- Teh near-right;
+- toast + soft-boiled egg as one plate group farther across;
+- condensed milk and evaporated milk as auxiliary objects;
+- persistent order lower-right;
+- Kit / loose paper at lower-left, casually placed.
 
-## Style consistency
+Preserve the five-object architecture, source identities, hotspot geometry and order state.
 
-Follow \`design/STYLE_LOCK.md\` literally. The fingerprint is:
-- loose colored-pencil / wax-pencil marks;
-- layered translucent pigment;
-- uneven hatching and stippling;
-- warm, imperfect contours;
-- sun-washed warm interior colors with muted teal/blue and coral accents;
-- diffuse light and painterly low-contrast shadows;
-- consistent camera, perspective, scale and object contact.
+## Typography lock
 
-Reject:
-- photorealistic objects;
-- glossy 3D rendering;
-- flat vector art;
-- stock illustration;
-- uniform black outlines;
-- neon or arbitrary palette shifts;
-- hard white sticker borders;
-- AI text, gibberish labels or fake logos;
-- anatomy, props or architecture unsupported by source material.
+The identity is 20th Century Commercial Print Culture — A Contemporary Nanyang Interpretation.
 
-Never rely on vague prompt adjectives such as "same style". Identify the actual master images and state the exact visual attributes to preserve.
+Use the TIANYA Typography Lab / Round 04 system:
+- B — narrow commercial display;
+- C — product / packaging print;
+- A — reading;
+- D — everyday handwriting.
 
-## Pilot before batch
+B and C are primary. A supports reading. D is used sparingly. Use the actual approved glyphs / SVGs / font assets and placement rules. Never substitute generic handwritten, typewriter, vintage serif or modern geometric display fonts.
 
-For a new asset family:
-1. Make one representative pilot only.
-2. Compare it side by side with the actual master at 100%, in-scene size and thumbnail size.
-3. Check all 10 dimensions in \`design/STYLE_LOCK.md\`.
-4. Mark PASS / REVISE / BLOCKED with a reason.
-5. Wait for creator approval before generating the rest of the family.
-6. Freeze the approved pilot as the style reference for the family.
-7. Create a contact sheet for the full family and check consistency before integration.
+## Do not invent
 
-Do not create a large batch to hide an unapproved style direction.
+Do not add a new café, chef, waiter, customers, furniture, plants, props, menu items, prices, bilingual labels, decorative flowers, stamps, ribbons, wax seals, fake paper distress or generic vintage decorations unless supported by original sources and creator-approved.
 
-## How Codex must learn from references
+Do not add generic navigation bars, tutorial bubbles, floating CTA pills, dashboard cards or modal overlays unless already approved.
 
-A reference URL is not enough. For each reference actually used:
-1. Open the real page and inspect the exact relevant state.
-2. Capture desktop and mobile screenshots or a short recording where possible.
-3. Record what is observed (not guessed).
-4. Extract no more than 3–5 transferable principles.
-5. State what must not be copied.
-6. Map each principle to a TIANYA component or scene.
-7. Define a browser-checkable acceptance condition.
-8. Compare the implemented TIANYA result side by side with the reference capture.
+## Image generation
 
-Do not claim a reference was studied if it was inaccessible or not inspected. If browser capture is unavailable, mark it unverified and use only the available documented evidence.
+Image generation is allowed only for a specific, verified missing asset—not for the full website, café, table or replacement scene.
 
-## Implementation rules
+Before generation:
+1. prove the asset is missing;
+2. identify the exact master image;
+3. attach the actual TIANYA master as reference;
+4. specify what must remain unchanged;
+5. create one pilot only;
+6. compare it against the source and inside the real scene;
+7. wait for creator approval before batch generation.
 
-- Inspect the existing code and component boundaries before adding new components.
-- Preserve the existing narrative, state model, order behavior, persistence keys and approved source artwork.
-- Use existing image assets and their states before commissioning new ones.
-- Keep image text out of raster assets; use HTML/SVG for readable text.
-- Use independent image layers only where they are needed for position, rotation, state, occlusion or animation.
-- Preserve each asset's anchor/contact point.
-- Do not flatten the whole scene into one generated image.
-- Do not apply a global CSS filter or grain overlay to all artwork.
-- Do not add a UI or animation library unless it solves a named problem.
-- For mobile, recompose the same spatial world; do not replace it with unrelated card stacks.
+If the image tool cannot use the actual master reliably, do not generate. Use the existing artwork and editable composition.
 
-## Verification
+## UI implementation
 
-For every visual change:
-- run the existing project build and relevant tests;
-- capture before/after browser screenshots at affected viewports;
-- inspect the actual browser render;
-- check crop, alpha, halos, texture, scale, contact, occlusion, typography and tap targets;
-- check keyboard and reduced-motion behavior where relevant;
-- report exact files changed, tests actually run, screenshots created and unresolved issues.
+A high-fidelity screen must be an editable implementation:
+- original image assets as separate layers;
+- real HTML / CSS / SVG typography and controls;
+- correct object scale, position, overlap and contact;
+- actual object states and interactions;
+- responsive composition of the same Kopitiam.
 
-A successful build is not visual acceptance. A visually attractive isolated asset is not accepted until it belongs to the actual TIANYA scene.
+Never present a flattened AI image as the website design.
+
+Preserve all eight acts, order behavior, 15 supported combinations, Teh interaction, five-layer theatre, consumption / clearing, archive, co-reading and browser storage.
+
+## Quality gate
+
+Inspect actual browser output at desktop, portrait and landscape sizes. Check source identity, camera, proportions, typography, material, layering, clipping, touch access and state behavior.
+
+Report exact files changed, source assets used, tests actually run and remaining issues. A successful build is not visual acceptance.
