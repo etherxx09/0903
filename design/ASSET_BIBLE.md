@@ -32,6 +32,11 @@ The public V1.7 artwork directory is tianya-v17/art/. It currently contains 24 W
 
 This is an inventory, not a declaration that every file is approved for every scene. Confirm the source, intended state, crop, alpha channel and role before reusing or modifying an asset.
 
+
+## 1A. Inventory reconciliation note
+
+The V17.md baseline describes 19 WebP images, while the public tianya-v17/art/ directory currently lists 24 WebP files. Treat the directory listing above as an observed public inventory only. Before changing, deleting, renaming or batch-processing assets, reconcile the ZIP source and the original ASSET_MANIFEST.csv / SCENE_GRAPH.csv. Record which files are source masters, derived states, scene plates, thumbnails or later additions. Do not resolve the count discrepancy by guessing.
+
 ## 2. Asset categories
 
 Keep these families distinct:
