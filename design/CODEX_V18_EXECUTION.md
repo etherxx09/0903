@@ -20,7 +20,7 @@ Explicitly invoke the tianya-art-direction skill. For general UI craft, optional
 1. Work on branch feat/tianya-v18-visual-research.
 2. Inspect the repository and the current V1.7 source ZIP.
 3. Extract the ZIP into a temporary working directory; do not overwrite the archive or original artwork.
-4. Confirm the source package matches the V17.md baseline and record its file list.
+4. Confirm the source package matches the V17.md baseline and record its file list. Reconcile the documented 19-WebP count with the 24 files currently visible in tianya-v17/art/ against the ZIP's ASSET_MANIFEST.csv and SCENE_GRAPH.csv; do not guess which assets are masters or derivatives.
 5. Preserve all approved narrative, interactions, order state, 15 supported order combinations and browser storage keys tianya3 / tianya.paper.16.
 6. Do not delete, reset or migrate user data.
 7. Do not replace any approved artwork.
